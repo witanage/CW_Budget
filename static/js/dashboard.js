@@ -739,6 +739,7 @@ function setupFormButtons() {
             document.getElementById('editTransactionId').value = '';
             editingTransaction = null; // Clear the editing transaction reference
             document.querySelector('#transactionModal .modal-title').textContent = 'Add Transaction';
+            setTransactionIdBadge(null);
 
             // Reset payment method dropdown to "None"
             const paymentMethodSelect = document.getElementById('transPaymentMethod');
@@ -2014,6 +2015,7 @@ function editTransaction(id) {
 
     // Update modal title
     document.querySelector('#transactionModal .modal-title').textContent = 'Edit Transaction';
+    setTransactionIdBadge(transaction.id);
 
     // Show modal
     const modal = new bootstrap.Modal(document.getElementById('transactionModal'));
@@ -2249,6 +2251,7 @@ async function saveTransaction() {
             document.getElementById('editTransactionId').value = '';
             editingTransaction = null; // Clear the editing transaction reference
             document.querySelector('#transactionModal .modal-title').textContent = 'Add Transaction';
+            setTransactionIdBadge(null);
 
             // Clear bill content and captured images
             scannedBillContent = null;
@@ -2279,6 +2282,7 @@ function queueTransactionOffline(data) {
         document.getElementById('editTransactionId').value = '';
         editingTransaction = null;
         document.querySelector('#transactionModal .modal-title').textContent = 'Add Transaction';
+        setTransactionIdBadge(null);
         scannedBillContent = null;
         capturedBillImages = [];
     }).catch(err => {
@@ -8412,3 +8416,17 @@ document.addEventListener('DOMContentLoaded', function() {
     // ========================================
 
 });
+
+
+// Show the database ID of the transaction being edited (hidden for new transactions)
+function setTransactionIdBadge(id) {
+    const badge = document.getElementById('transactionIdBadge');
+    if (!badge) return;
+    if (id) {
+        badge.textContent = 'ID: ' + id;
+        badge.style.display = '';
+    } else {
+        badge.textContent = '';
+        badge.style.display = 'none';
+    }
+}

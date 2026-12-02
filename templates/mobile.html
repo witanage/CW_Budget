@@ -205,6 +205,7 @@
             <div class="modal-content" style="background: var(--modal-bg); color: var(--text-primary);">
                 <div class="modal-header" style="border-bottom: 1px solid #333;">
                     <h5 class="modal-title">Add Transaction</h5>
+                    <span id="transactionIdBadge" class="badge bg-secondary ms-2 me-auto" style="display:none; font-weight:500;" title="Database transaction ID"></span>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
@@ -304,6 +305,21 @@
                                         Not Paid
                                     </label>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="mb-3" id="dueDateGroup">
+                            <label for="transDueDate" class="form-label" style="color: #aaa;">Due date <span style="font-size: 0.75rem;">(optional, for bill reminders)</span></label>
+                            <div class="input-group">
+                                <input type="date" class="form-control" id="transDueDate" style="background: var(--input-bg); border-color: var(--input-border); color: var(--text-primary);">
+                                <select class="form-select" id="transRemindDays" style="max-width: 140px; background-color: var(--input-bg); border-color: var(--input-border); color: var(--text-primary);" title="When to remind you">
+                                    <option value="0">On the day</option>
+                                    <option value="1">1 day before</option>
+                                    <option value="2">2 days before</option>
+                                    <option value="3" selected>3 days before</option>
+                                    <option value="5">5 days before</option>
+                                    <option value="7">7 days before</option>
+                                    <option value="14">14 days before</option>
+                                </select>
                             </div>
                         </div>
                         <div class="mb-3">

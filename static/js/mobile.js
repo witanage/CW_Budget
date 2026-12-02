@@ -1663,6 +1663,8 @@ debit: debit,
 credit: credit,
 notes: document.getElementById('transNotes').value,
 payment_method_id: document.getElementById('transPaymentMethod')?.value || null,
+due_date: document.getElementById('transDueDate')?.value || null,
+remind_days: parseInt(document.getElementById('transRemindDays')?.value || '3', 10),
 year: parseInt(currentYear),
 month: parseInt(currentMonth)
 };
@@ -1833,6 +1835,7 @@ month: parseInt(currentMonth)
             document.getElementById('transactionForm').reset();
             document.getElementById('transactionForm').dataset.editId = '';
             document.querySelector('#transactionModal .modal-title').textContent = 'Add Transaction';
+            setTransactionIdBadge(null);
 
             // Clear scanned bill content and captured images after saving
             scannedBillContent = null;
@@ -1860,6 +1863,7 @@ function queueTransactionOffline(data) {
         document.getElementById('transactionForm').reset();
         document.getElementById('transactionForm').dataset.editId = '';
         document.querySelector('#transactionModal .modal-title').textContent = 'Add Transaction';
+        setTransactionIdBadge(null);
         scannedBillContent = null;
         capturedBillImages = [];
     }).catch(err => {
@@ -1898,6 +1902,8 @@ function editTransaction(id) {
     document.getElementById('transDebit').value = transaction.debit || '';
     document.getElementById('transCredit').value = transaction.credit || '';
     document.getElementById('transNotes').value = transaction.notes || '';
+    document.getElementById('transDueDate').value = transaction.due_date || '';
+    document.getElementById('transRemindDays').value = String(transaction.remind_days != null ? transaction.remind_days : 3);
 
     // Set category
     const categoryId = transaction.category_id || '';
@@ -1953,6 +1959,7 @@ function editTransaction(id) {
 
     // Update modal title
     document.querySelector('#transactionModal .modal-title').textContent = 'Edit Transaction';
+    setTransactionIdBadge(transaction.id);
 
     // Show modal
     const modal = new bootstrap.Modal(document.getElementById('transactionModal'));
@@ -2392,6 +2399,7 @@ transactionModal.addEventListener('hidden.bs.modal', function() {
 document.getElementById('transactionForm').reset();
 document.getElementById('transactionForm').dataset.editId = '';
 document.querySelector('#transactionModal .modal-title').textContent = 'Add Transaction';
+setTransactionIdBadge(null);
 // Reset category button
 document.getElementById('transCategoryText').textContent = 'Select Category';
 document.getElementById('transCategory').value = '';
@@ -3051,3 +3059,17 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 });
+
+
+// Show the database ID of the transaction being edited (hidden for new transactions)
+function setTransactionIdBadge(id) {
+    const badge = document.getElementById('transactionIdBadge');
+    if (!badge) return;
+    if (id) {
+        badge.textContent = 'ID: ' + id;
+        badge.style.display = '';
+    } else {
+        badge.textContent = '';
+        badge.style.display = 'none';
+    }
+}
